@@ -1,65 +1,90 @@
-## Developer's Guide
 Welcome! This guide contains instructions aimed to help you to write clean, consistent, and understandable code! Which is very important for product development
 
 #### General rules/notes: 
- - Don't repeat your self (DRY code)
- - Create re-usable components, elements instead of huge files containing all components
+ - Don't repeat yourself (DRY code)
+ - Create reusable components, elements instead of huge files containing all components
  - Use functions/mixins described below
- - Use __EXPLICIT__ names (understandable, readable, self describing) for variables, classes, id, function, etc... Do not be lazy typing full names as possible instead of ugly abbriviations
+ - Use __EXPLICIT__ names (understandable, readable, self describing) for variables, classes, id, function, etc... Do not be lazy typing full names as possible instead of ugly abbreviations
  	* css: __ID__ - _camelCase_, __class__ - _hyphenated-words_
  	* php: __functions__ - _camelCase_ for class methods, __variables__ and __helper functions__ - _underscore_separators_
  - Write code as simple as possible, use common sense	
  	
 #### Bootstrap
 
-Project includes bootstrap v4, which can be customized by editing `resources/styles/components/bootstrap-custom.scss`
+Project includes bootstrap v4, which can be customized by editing `resources/assets/styles/partials/bootstrap-custom.scss`
 
 __Bootstrap rules/notes:__
- - Learn to use bootstrap!
+ - Learn to use bootstrap
  - Do not write own css if it's already in bootstrap's css
  - Use bootstrap's utilities 
- 	- Learn to use Flex to position your elements! - [https://getbootstrap.com/docs/4.1/utilities/flex/]()
+ 	- Learn to use Flex to position your elements: [https://getbootstrap.com/docs/4.1/utilities/flex/]()
 	- padding and margins: p- and m- [https://getbootstrap.com/docs/4.1/utilities/spacing/]()
 	- display: d- [https://getbootstrap.com/docs/4.1/utilities/display/]()
-- Use common sense
 
-**Note:** you should not follow exactly PSD template's inconsistent padding but correct it and use consistent spacing of bootstrap across all pages 	
-	 
+**Note:** you should not follow exactly inconsistent padding of PSD template but correct it and use consistent spacing of bootstrap across all pages 	
+	  	
+ - [Template](#template)
+	- [Extensions](#extensions)
+		- [Controllers](#controllers)
+		- [ACF](#controllers)
+		- [Shortcodes](#controllers)
+		- [REST Endpoints](#rest-endpoints)
+	- [Extending](#extending)
+	- [Setup](#setup)
+
  - [SCSS](#scss)
  	- [Directory structure](#directory-structure)
  	- [Font](#font)
 	- [Custom Font](#custom-font)
  	- [Background](#background)
  	- [Absolute cover](#absolute-cover)
- 	- [FontAwesome 5 installation instruction](#fontawesome-5-installation-instruction)
-
- 	
- - [PHP](#php)
-	- [Background Image](#background-image)
-	- [Debug Functions](#debug-functions)
-	- [Assets](#assets)
-	- [Str slug/Str unslug](#str-slugstr-unslug)
-	- [Get Array](#get-array)
-	- [Truncate](#truncate)
-	- [Attributes array to string](#attributes-array-to-string)
-	- [Template include functions](#template-include-functions)
-	- [Shortcodes](#shortcodes)
- 	- [Access to classes `WP_Posts.php`,  `WP_Theme.php`](#access-to-classes)
- 		 
+ - [JavaScripts](#jvascripts)
+ 	- [Directory structure](#directory-structure)
+ 	- [Font](#font)
+	- [Custom Font](#custom-font)
+ 	- [Background](#background)
+ 	- [Absolute cover](#absolute-cover)
 ---	 
+## Template:
+Theme is based on [roots/sage starter theme](https://roots.io/sage/)
+all the docs can be found at https://roots.io/sage/docs/theme-installation/
+  
+### Extensions
+what is added to base theme
+
+#### Controllers
+`soberwp/controller` package is added, that allows use controllers per page (docs are available at https://github.com/soberwp/controller)
+
+#### ACF
+`MWDelaney/sage-advanced-custom-fields` package is added that allows accessing acf fields as variables (docs are available at https://github.com/MWDelaney/sage-advanced-custom-fields)
+
+#### Shortcodes
+ In order to add shortcode just add a file to a `resources/views/shortcodes` folder, it will be available as a shortcode by its name for example:
+
+ `hello-world.blade.php` - can be used as `[hello-world]` shortcode, all attributes of this shortcode is availavle as variables inside the *.blade.php file, if shortcode has content (e.g. [hello-world] content [/hello-world]), this content cab access as $content variable inside the *.blade.php file
+
+#### REST Endpoints
+In order to add REST endpoints you can add __public static methods__ to the `app/Services/RestEndpoints.php` file which will be automatically accessible at `http://example.com/theme-endpoints/v1/[endpoint name]`, where `endpoint name` translates from *camelCase* to *hyphenated-words* (e.g. `public static function getPosts()` will available at `http://example.com/theme-endpoints/v1/get-posts`)
+
+### Extending
+to extend the functionality of a theme you can out your custom classes to `app/Services/` folder
+
+### Setup
+OG tags, Google Analytics, Favicons can be configured in `app/setup.php`
+
+custom filters can be added at `app/filters.php`
+
+custom function can be added at `app/custom_helpers.php`
 	
+---
 ## SCSS
 
 ### Directory structure
-`SASS` files are located at `./resources/styles/`:
+`SASS` files are located at `resources/assets/styles`:
 ```
 [base]
     _common.scss
     _typography.scss
-    _variables.scss
-[components]
-    back-to-top.scss
-    bootstrap-custom.scss
 [helpers]
     _functions.scss
     _include-media.scss
@@ -67,14 +92,21 @@ __Bootstrap rules/notes:__
 [layout]
     _footer.scss
     _header.scss
-    _primary-nav.scss
+    _logo.scss
 [pages]
-    _home.scss
-    _index.scss
     _page.scss
-    _post.scss
-    admin.scss
-    main.scss
+    home.scss
+[partials]
+    bootstrap-custom.scss
+    section.scss
+[utils]
+    _submenu.scss
+    menu-dropdown.scss
+    sticky-header.scss
+_variables.scss
+app.scss
+editor-styles.scss
+
 ```
 
 ### _*Mixins:*_
@@ -160,171 +192,18 @@ used as a shortcut for:
 
 **Advantages:** reduces amount of lines in favor of readability and reduces amount of text to type
 
-### FontAwesome 5 installation instruction
-1. `npm i @fortawesome/fontawesome-free -S`
-2. to main.js - `require('@fortawesome/fontawesome-free/js/all');`
-3. to main.scss - `@import "~@fortawesome/fontawesome-free/scss/fontawesome";` (in Vendors section)
-
-use: `<i class="fas fa-plus"></i>`
-
 ---
 
-## PHP:
+## JavaScripts
+`JavaScripts` files are located at `resources/assets/scripts`:
 
-### _*Helper functions:*_
 
-### Background Image  
- 
-`get_bg_image( $image_src, $style_attribute = true )` - returns `style="background-image: url($image_src)"` or   `background-image: url($image_src);`
-
-`bg_image($ image_src, $style_attribute = true )` - outputs same as above
-
-Adds `background-image` css to style 
-
-**Advantages:** reduces amount of text to type
-
-**Examples:**
-
-```php
-<a class="logo" href="#" <?php bg_image( 'images/logo.png' ) ?>></a>
+### Directory Structure
 ```
-or
-```php
-<a class="logo" href="#" style="display: block;<?php bg_image( 'images/logo.png', false ) ?>"></a>
-```
-
-### Debug Functions
-
-`dd( $var... )` - acts similarly to native `var_dump` but dies after outputting variables 
-
-`vd( $var... )` - same as above but without `die;`
-
-### Assets
-
-`asset_url( $asset = null, $echo = false )` - outputs asset url asset 
-
-`the_asset( $asset = null )` - returns asset url
-
-**Examples:**
-
-```php
-<img src="<?php the_asset( 'images/logo.png' ) ?>">
-```
-
-  
-  
-### Str slug/Str unslug
-
-`str_slug( $slug, $separator = null )` - makes slug from title
-
-`str_unslug( $title, $separator = null )` - makes title from slug
-
-**Examples:**
-
-```php
-str_slug( 'My Title' ) // will return 'my-title'
-str_unslug( 'my-title' ) // will return 'My Title'
-```
-
-### Get Array
-
-`get_array( $var )` - makes sure you'll get an array 
-
-Useful with ACF when you expect an array from repeater field, but when none is entered in admin ACF returns null which leads to warnings
-
-**Examples:**
-
-```php
-get_array( null ) // Will return [] (empty array) 
-
-get_array( get_field( 'hero_slides' ) ) // 
-```
-
-### Truncate
- 
-`truncate( $text, $chars = 25 )` - truncates text
-
-### Attributes array to string
-`attrs_arr_to_str( array $attrs_array )` - converts array of attributes to:
-`attribute1="value1" attribute2="value2" ...` string
-
-**Examples:**
-
-```php
-$attrs = attrs_arr_to_str( [
-    'id' => 'postPage',
-    'class' => 'container-fluid post-page',
-    'data-value' => 'some-value'
-] );
-
-echo $attrs; 
-// Will output: id="postPage" class="container-fluid post-page" data-value="some-value"
-
-```
-
-
-
-### Template include functions
- 
-`layout( $name, $data = [], $return = false )` - includes files from `[layout]` folder 
-
-`component( $name, $data = [], $return = false )` - includes files from `[component]` folder
-
-`template( $name, $data = [], $return = false )` - includes files from `[page-templates]` folder
-
-Parameters:
-
-`$name` - template file name 
-
-`$data` - associative array passed to template file
-
-`$return` - whether to return or output the result
- 
- Template files structure:
- ```
-[page-templates]
-	[components]
-		copy.php
-		pagination.php	
-	[layout]
-		_comments.php
-		_footer.php
-		_header.php
-	[shortcodes]
-		button.php
-	_404.php
-	_index.php
-	_page.php
-	_post.php
-	home.php
-```
- 
-**Examples:**
-```php
-layout( '_header' ); // will include page-templates/layout/_header.php
-...
-...
-component( 'pagination', [ 'foo' => 'bar' ] ); 
-// will include page-templates/components/pagination.php 
-// passing variable $foo with 'bar' value
-```
- 
- 
-### Shortcodes
- 
- In order to add shortcode just add a file to `[shortcodes]` folder it will be available as a shortcode by its name for example
- 
- `button.php` - can be used as `[button]` shortcode
-
-### Access to classes 
-`WP_Posts.php`,  `WP_Theme.php`
-
-`posts()`, `theme()`
-
-**Examples:**
-
-```php
-posts()->latest(); 
-
-theme()->menu( ... ); 
+[autoload] - contains js files/modules that will be automatically loaded
+[components] - contains VUE.js components (backgroundSlider.vue is a background slider used on homepage, can be found in resources/views/partials/section.blade.php)
+[routes] - contains files/modules that are loaded per page, file name appropriate to page name turned to cammelCase
+[utils] - contains utils and helper functions
+app.js - entry point
+customizer.js - relted to wp theme customizer
 ```
